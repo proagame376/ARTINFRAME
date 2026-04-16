@@ -1,0 +1,1369 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>อาร์ต อิน เฟรม | กรอบรูปสั่งทำ &amp; บูรณะงานศิลป์</title>
+<link rel="icon" type="image/x-icon" href="favicon.ico"/>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Sarabun:wght@200;300;400;500;600&family=Noto+Serif+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --gold-dim: #8a6f2e;
+    --gold-subtle: rgba(201,168,76,0.12);
+    --gold-border: rgba(201,168,76,0.2);
+    --bg: #0d0d0d;
+    --bg-card: #111111;
+    --bg-raised: #161616;
+    --bg-section: #0a0a0a;
+    --text: #e8e4dc;
+    --text-muted: #9a9080;
+    --text-dim: #5a5248;
+    --serif: 'Noto Serif Thai', 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Sarabun', sans-serif;
+    --latin: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    font-size: 18px;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transition: transform 0.15s ease;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    transition: transform 0.4s cubic-bezier(0.23,1,0.32,1), width 0.3s, height 0.3s;
+    transform: translate(-50%, -50%);
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 9997;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.4;
+  }
+
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+    font-family: 'Material Symbols Outlined';
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+    padding: 1.5rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.5s, padding 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(20px);
+    padding: 1rem 4rem;
+    border-bottom: 1px solid var(--gold-border);
+  }
+  .nav-logo {
+    font-family: var(--latin);
+    font-size: 1.6rem; font-weight: 600; font-style: italic;
+    color: var(--gold-light); letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  .nav-logo span {
+    font-family: var(--sans);
+    font-size: 0.65rem; display: block;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold-dim); font-style: normal; font-weight: 400;
+    margin-top: -2px;
+  }
+  .nav-links { display: flex; align-items: center; gap: 3rem; }
+  .nav-links a {
+    font-family: var(--sans);
+    font-size: 1.05rem; font-weight: 400;
+    color: var(--text-muted); text-decoration: none;
+    transition: color 0.3s; position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px; background: var(--gold);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    font-family: var(--sans);
+    font-size: 1rem; font-weight: 500;
+    color: var(--bg); background: var(--gold);
+    border: none; padding: 0.75rem 1.8rem; cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh; position: relative;
+    display: flex; align-items: center; overflow: hidden;
+  }
+  .hero-bg { position: absolute; inset: 0; z-index: 0; }
+  .hero-bg img {
+    width: 100%; height: 100%; object-fit: cover; opacity: 0.35;
+    transform: scale(1.05); transition: transform 8s ease;
+  }
+  #hero:hover .hero-bg img { transform: scale(1.0); }
+  .hero-bg::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(105deg, rgba(10,10,10,0.96) 35%, rgba(10,10,10,0.5) 65%, rgba(10,10,10,0.2) 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 4rem; max-width: 1400px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+  }
+  .hero-left { padding-top: 4rem; }
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 1rem;
+    font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; margin-bottom: 2.5rem;
+    opacity: 0; animation: fadeUp 0.8s 0.3s forwards;
+  }
+  .hero-eyebrow span { width: 40px; height: 1px; background: var(--gold); display: inline-block; }
+  .hero-title {
+    font-family: var(--latin);
+    font-size: clamp(4.5rem, 8vw, 9rem); font-weight: 300;
+    line-height: 0.9; letter-spacing: -0.02em; color: var(--text);
+    margin-bottom: 1.2rem;
+    opacity: 0; animation: fadeUp 0.9s 0.5s forwards;
+  }
+  .hero-title em { font-style: italic; color: var(--gold-light); }
+  .hero-title-th {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 300;
+    color: var(--text-muted); letter-spacing: 0.05em;
+    margin-bottom: 2rem;
+    opacity: 0; animation: fadeUp 0.9s 0.65s forwards;
+  }
+  .hero-sub {
+    font-size: 1.15rem; font-weight: 300; line-height: 2.1;
+    color: var(--text-muted); max-width: 420px; margin-bottom: 3.5rem;
+    opacity: 0; animation: fadeUp 0.9s 0.7s forwards;
+  }
+  .hero-actions {
+    display: flex; gap: 1.5rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.9s 0.9s forwards;
+  }
+  .btn-primary {
+    font-family: var(--sans); font-size: 1.1rem; font-weight: 500;
+    color: var(--bg); background: var(--gold);
+    border: none; padding: 1.1rem 2.5rem; cursor: pointer;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+  }
+  .btn-primary:hover {
+    background: var(--gold-light); transform: translateY(-2px);
+    box-shadow: 0 10px 40px rgba(201,168,76,0.25);
+  }
+  .btn-outline {
+    font-family: var(--sans); font-size: 1.1rem; font-weight: 400;
+    color: var(--gold); background: transparent;
+    border: 1px solid var(--gold-border); padding: 1.1rem 2.5rem; cursor: pointer;
+    transition: border-color 0.3s, color 0.3s, background 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--gold); background: var(--gold-subtle); }
+
+  .hero-right {
+    position: relative;
+    opacity: 0; animation: fadeLeft 1s 0.8s forwards;
+  }
+  .hero-frame-outer {
+    position: absolute; top: -20px; right: -20px; left: 20px; bottom: 20px;
+    border: 1px solid var(--gold-border); z-index: 0;
+  }
+  .hero-frame-inner {
+    position: relative; z-index: 1;
+    border: 3px solid var(--gold-dim); padding: 12px; background: var(--bg-card);
+  }
+  .hero-frame-inner img { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; filter: saturate(0.8); }
+  .hero-frame-corner { position: absolute; width: 20px; height: 20px; }
+  .hero-frame-corner.tl { top:-1px; left:-1px; border-top:2px solid var(--gold); border-left:2px solid var(--gold); }
+  .hero-frame-corner.tr { top:-1px; right:-1px; border-top:2px solid var(--gold); border-right:2px solid var(--gold); }
+  .hero-frame-corner.bl { bottom:-1px; left:-1px; border-bottom:2px solid var(--gold); border-left:2px solid var(--gold); }
+  .hero-frame-corner.br { bottom:-1px; right:-1px; border-bottom:2px solid var(--gold); border-right:2px solid var(--gold); }
+
+  .scroll-hint {
+    position: absolute; bottom: 3rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--text-dim);
+    opacity: 0; animation: fadeUp 1s 1.4s forwards;
+  }
+  .scroll-line { width: 1px; height: 48px; background: linear-gradient(to bottom, var(--gold), transparent); animation: scrollDrop 2s 1.6s infinite; }
+
+  /* ── MARQUEE ── */
+  .marquee-bar {
+    background: var(--gold); padding: 0.9rem 0;
+    overflow: hidden; white-space: nowrap;
+  }
+  .marquee-track {
+    display: inline-flex; gap: 0;
+    animation: marquee 28s linear infinite;
+  }
+  .marquee-item {
+    font-family: var(--sans); font-size: 1rem; font-weight: 500;
+    color: var(--bg); padding: 0 2rem;
+  }
+  .marquee-dot { color: rgba(0,0,0,0.3); padding: 0 0.5rem; }
+
+  /* ── SERVICES ── */
+  #services {
+    padding: 10rem 4rem; background: var(--bg-section); position: relative;
+  }
+  #services::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 1px; background: linear-gradient(to right, transparent, var(--gold-border), transparent);
+  }
+  .section-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 6rem; gap: 3rem;
+  }
+  .section-eyebrow {
+    font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-eyebrow::before { content: ''; width: 30px; height: 1px; background: var(--gold); }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2.6rem, 4vw, 4.2rem); font-weight: 300;
+    line-height: 1.3; letter-spacing: 0.01em;
+  }
+  .section-title em { font-style: italic; color: var(--gold-light); font-family: var(--latin); }
+  .section-sub {
+    font-size: 1.05rem; font-weight: 300; line-height: 2.1;
+    color: var(--text-muted); max-width: 360px;
+  }
+  .section-tagline {
+    font-family: var(--serif); font-size: 1rem;
+    color: var(--gold-dim); border-bottom: 1px solid var(--gold-border);
+    padding-bottom: 0.5rem; white-space: nowrap; align-self: flex-end;
+  }
+
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; }
+  .service-card {
+    background: var(--bg-card); padding: 3.5rem; position: relative; overflow: hidden;
+    transition: background 0.4s; border: 1px solid transparent;
+  }
+  .service-card::before {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 0; height: 2px; background: var(--gold); transition: width 0.5s ease;
+  }
+  .service-card:hover { background: #141414; border-color: var(--gold-border); }
+  .service-card:hover::before { width: 100%; }
+  .service-icon {
+    font-size: 2.5rem; color: var(--gold-dim); margin-bottom: 2rem; display: block;
+    transition: color 0.3s;
+  }
+  .service-card:hover .service-icon { color: var(--gold); }
+  .service-num {
+    position: absolute; top: 2rem; right: 2.5rem;
+    font-family: var(--latin); font-size: 5rem; font-weight: 300;
+    color: rgba(201,168,76,0.04); line-height: 1; transition: color 0.4s; pointer-events: none;
+  }
+  .service-card:hover .service-num { color: rgba(201,168,76,0.08); }
+  .service-title {
+    font-family: var(--serif); font-size: 1.75rem; font-weight: 500;
+    margin-bottom: 0.5rem; transition: color 0.3s; line-height: 1.4;
+  }
+  .service-title-en {
+    font-family: var(--latin); font-size: 0.85rem; font-style: italic;
+    color: var(--gold-dim); margin-bottom: 1.2rem; display: block;
+  }
+  .service-card:hover .service-title { color: var(--gold-light); }
+  .service-desc { font-size: 1.05rem; font-weight: 300; line-height: 2.1; color: var(--text-muted); }
+
+  /* ── WOOD FRAMES (Materials) ── */
+  /* Jimmy 13042026 16:01 - New wood frames material showcase section */
+  #materials {
+    padding: 10rem 4rem; background: var(--bg); position: relative;
+  }
+  #materials::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 1px; background: linear-gradient(to right, transparent, var(--gold-border), transparent);
+  }
+  .materials-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    margin-top: 5rem;
+  }
+  .material-tile {
+    position: relative; overflow: hidden; cursor: pointer;
+    aspect-ratio: 1; background: var(--bg-card);
+  }
+  .material-tile img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.23,1,0.32,1), filter 0.5s;
+    filter: saturate(0.8) brightness(0.85);
+  }
+  .material-tile:hover img {
+    transform: scale(1.08); filter: saturate(1) brightness(1);
+  }
+  .material-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.15) 50%, transparent 100%);
+    opacity: 0; transition: opacity 0.5s;
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 1.8rem;
+  }
+  .material-tile:hover .material-overlay { opacity: 1; }
+  .material-name {
+    font-family: var(--serif); font-size: 1.25rem; font-weight: 400;
+    color: var(--text); transform: translateY(8px); transition: transform 0.4s;
+  }
+  .material-tile:hover .material-name { transform: translateY(0); }
+  .material-tag {
+    font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.4rem;
+    transform: translateY(8px); transition: transform 0.4s 0.05s;
+  }
+  .material-tile:hover .material-tag { transform: translateY(0); }
+
+  /* ── PORTFOLIO ── */
+  /* Jimmy 13042026 16:01 - New portfolio section with frames_and_example images */
+  #portfolio {
+    padding: 10rem 4rem; background: var(--bg-section); position: relative;
+  }
+  #portfolio::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 1px; background: linear-gradient(to right, transparent, var(--gold-border), transparent);
+  }
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px; margin-top: 5rem;
+  }
+  .portfolio-item {
+    position: relative; overflow: hidden; cursor: pointer;
+    aspect-ratio: 4/5; background: var(--bg-card);
+  }
+  .portfolio-item.wide { grid-column: span 2; aspect-ratio: 8/5; }
+  .portfolio-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.23,1,0.32,1), filter 0.5s;
+    filter: saturate(0.75) brightness(0.88);
+  }
+  .portfolio-item:hover img {
+    transform: scale(1.06); filter: saturate(1) brightness(1);
+  }
+  .portfolio-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.5s;
+    display: flex; align-items: flex-end; padding: 1.5rem;
+  }
+  .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+  .portfolio-label {
+    font-family: var(--serif); font-size: 1.1rem; color: var(--text);
+    transform: translateY(6px); transition: transform 0.4s;
+  }
+  .portfolio-item:hover .portfolio-label { transform: translateY(0); }
+  .portfolio-hidden { display: none; }
+  .portfolio-actions {
+    text-align: center; margin-top: 3rem;
+  }
+  .btn-load-more {
+    font-family: var(--sans); font-size: 1rem; font-weight: 400;
+    color: var(--gold); background: transparent;
+    border: 1px solid var(--gold-border); padding: 1rem 3rem;
+    cursor: pointer; transition: border-color 0.3s, background 0.3s, color 0.3s;
+    letter-spacing: 0.1em;
+  }
+  .btn-load-more:hover {
+    border-color: var(--gold); background: var(--gold-subtle); color: var(--gold-light);
+  }
+
+  /* ── LIGHTBOX ── */
+  /* Jimmy 13042026 16:01 - Lightbox for portfolio/material image viewing */
+  .lightbox {
+    display: none; position: fixed; inset: 0; z-index: 10000;
+    background: rgba(0,0,0,0.95); backdrop-filter: blur(10px);
+    align-items: center; justify-content: center;
+    cursor: none;
+  }
+  .lightbox.active { display: flex; }
+  .lightbox img {
+    max-width: 90vw; max-height: 85vh; object-fit: contain;
+    border: 2px solid var(--gold-dim); box-shadow: 0 20px 80px rgba(0,0,0,0.6);
+    animation: fadeUp 0.4s ease;
+  }
+  .lightbox-close {
+    position: absolute; top: 2rem; right: 2.5rem;
+    font-size: 2rem; color: var(--gold); background: none; border: none;
+    cursor: pointer; font-family: var(--sans); transition: color 0.3s;
+    z-index: 10001;
+  }
+  .lightbox-close:hover { color: var(--gold-light); }
+  .lightbox-nav {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    font-size: 2.5rem; color: var(--gold); background: none; border: none;
+    cursor: pointer; font-family: var(--sans); transition: color 0.3s, transform 0.2s;
+    padding: 1rem; z-index: 10001;
+  }
+  .lightbox-nav:hover { color: var(--gold-light); }
+  .lightbox-prev { left: 1.5rem; }
+  .lightbox-next { right: 1.5rem; }
+  .lightbox-counter {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    font-family: var(--latin); font-size: 0.85rem; color: var(--gold-dim);
+    letter-spacing: 0.2em;
+  }
+
+  /* ── GALLERY (horizontal scroll showcase) ── */
+  /* Jimmy 13042026 16:01 - Redesigned gallery as horizontal scroll for new gallery images */
+  /* Jimmy 13042026 16:30 - Removed overflow:hidden which was blocking horizontal scroll */
+  #gallery { padding: 10rem 0 10rem 4rem; background: var(--bg); position: relative; }
+  #gallery::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 1px; background: linear-gradient(to right, transparent, var(--gold-border), transparent);
+  }
+  .gallery-intro { text-align: center; margin-bottom: 4rem; padding-right: 4rem; }
+  .gallery-intro .section-eyebrow { justify-content: center; }
+  .gallery-intro .section-eyebrow::before { display: none; }
+  .gallery-intro .section-eyebrow::after { content: ''; width: 30px; height: 1px; background: var(--gold); }
+  .gallery-rule { width: 60px; height: 1px; background: var(--gold); margin: 1.5rem auto 0; }
+
+  .gallery-scroll {
+    display: flex; gap: 6px;
+    overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 1.5rem; padding-right: 4rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold-dim) transparent;
+  }
+  .gallery-scroll::-webkit-scrollbar { height: 4px; }
+  .gallery-scroll::-webkit-scrollbar-track { background: transparent; }
+  .gallery-scroll::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 2px; }
+
+  .gallery-scroll-item {
+    flex: 0 0 auto; scroll-snap-align: start;
+    width: 360px; height: 420px;
+    position: relative; overflow: hidden; cursor: pointer;
+  }
+  .gallery-scroll-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.23,1,0.32,1), filter 0.5s;
+    filter: saturate(0.75) brightness(0.88);
+  }
+  .gallery-scroll-item:hover img {
+    transform: scale(1.06); filter: saturate(1) brightness(1);
+  }
+  .gallery-scroll-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 50%);
+    opacity: 0; transition: opacity 0.5s;
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 1.8rem;
+  }
+  .gallery-scroll-item:hover .gallery-scroll-overlay { opacity: 1; }
+  .gallery-scroll-label {
+    font-family: var(--serif); font-size: 1.15rem; color: var(--text);
+    transform: translateY(8px); transition: transform 0.4s;
+  }
+  .gallery-scroll-item:hover .gallery-scroll-label { transform: translateY(0); }
+  .gallery-scroll-tag {
+    font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.3rem;
+    transform: translateY(8px); transition: transform 0.4s 0.05s;
+  }
+  .gallery-scroll-item:hover .gallery-scroll-tag { transform: translateY(0); }
+  /* Jimmy 13042026 16:40 - Gallery navigation arrows + drag-to-scroll */
+  .gallery-nav-wrap {
+    display: flex; align-items: center; justify-content: center; gap: 2rem;
+    margin-top: 2.5rem; padding-right: 4rem;
+  }
+  .gallery-nav-btn {
+    width: 52px; height: 52px; border: 1px solid var(--gold-border);
+    background: transparent; color: var(--gold); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; transition: background 0.3s, border-color 0.3s;
+    font-family: var(--sans);
+  }
+  .gallery-nav-btn:hover { background: var(--gold-subtle); border-color: var(--gold); }
+  .gallery-nav-line {
+    flex: 0 0 60px; height: 1px; background: var(--gold-border);
+  }
+  .gallery-nav-label {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--text-dim); white-space: nowrap;
+  }
+  .gallery-scroll.dragging { cursor: grabbing; scroll-snap-type: none; }
+  .gallery-scroll { cursor: grab; }
+
+  /* ── PROCESS ── */
+  #process { padding: 10rem 4rem; background: var(--bg-section); position: relative; }
+  #process::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 1px; background: linear-gradient(to right, transparent, var(--gold-border), transparent);
+  }
+  .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3rem; margin-top: 5rem; }
+  .process-step { position: relative; }
+  .process-step:not(:last-child)::after {
+    content: ''; position: absolute; top: 2rem; left: calc(100% + 0.5rem);
+    width: calc(3rem - 1rem); height: 1px;
+    background: linear-gradient(to right, var(--gold-border), transparent);
+  }
+  .step-num {
+    font-family: var(--latin); font-size: 0.75rem; font-weight: 600; color: var(--gold);
+    letter-spacing: 0.2em; margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .step-num::before { content: ''; width: 32px; height: 1px; background: var(--gold-border); }
+  .step-title {
+    font-family: var(--serif); font-size: 1.55rem; font-weight: 500;
+    margin-bottom: 0.4rem; color: var(--text); line-height: 1.4;
+  }
+  .step-title-en {
+    font-family: var(--latin); font-size: 0.8rem; font-style: italic;
+    color: var(--gold-dim); margin-bottom: 1rem; display: block;
+  }
+  .step-desc { font-size: 1.05rem; font-weight: 300; line-height: 2.1; color: var(--text-muted); }
+
+  /* ── CONTACT ── */
+  #contact { padding: 10rem 4rem; background: var(--bg); position: relative; }
+  #contact::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 1px; background: linear-gradient(to right, transparent, var(--gold-border), transparent);
+  }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 8rem; align-items: start; }
+  .contact-info { padding-top: 1rem; }
+  .contact-detail {
+    display: flex; align-items: center; gap: 2rem;
+    margin-bottom: 2.5rem; padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--gold-border);
+  }
+  .contact-detail:last-of-type { border-bottom: none; }
+  .contact-icon {
+    width: 52px; height: 52px; border: 1px solid var(--gold-border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold); flex-shrink: 0; transition: background 0.3s;
+  }
+  .contact-detail:hover .contact-icon { background: var(--gold-subtle); }
+  .contact-label {
+    font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.4rem;
+  }
+  .contact-value {
+    font-family: var(--serif); font-size: 1.65rem; font-weight: 400; color: var(--text);
+  }
+
+  .contact-form-wrap {
+    background: var(--bg-card); padding: 3.5rem; position: relative;
+    border: 1px solid var(--gold-border);
+  }
+  .contact-form-wrap::before {
+    content: ''; position: absolute; top: -1px; left: 2rem;
+    width: 60px; height: 2px; background: var(--gold);
+  }
+  .form-group { margin-bottom: 2rem; }
+  .form-label {
+    display: block; font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.75rem; font-weight: 500;
+  }
+  .form-input, .form-textarea {
+    width: 100%; background: var(--bg-section);
+    border: 1px solid var(--gold-border); color: var(--text);
+    padding: 1rem 1.25rem; font-family: var(--sans);
+    font-size: 1rem; font-weight: 300; outline: none;
+    transition: border-color 0.3s, background 0.3s; -webkit-appearance: none;
+  }
+  .form-input::placeholder, .form-textarea::placeholder { color: var(--text-dim); }
+  .form-input:focus, .form-textarea:focus {
+    border-color: var(--gold-dim); background: rgba(201,168,76,0.03);
+  }
+  .form-textarea { resize: vertical; min-height: 130px; }
+  .form-submit {
+    width: 100%; background: var(--gold); color: var(--bg); border: none;
+    padding: 1.2rem; font-family: var(--sans);
+    font-size: 1.05rem; font-weight: 500; cursor: pointer;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s; margin-top: 0.5rem;
+  }
+  .form-submit:hover {
+    background: var(--gold-light); transform: translateY(-1px);
+    box-shadow: 0 8px 30px rgba(201,168,76,0.2);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg-section); border-top: 1px solid var(--gold-border);
+    padding: 5rem 4rem 3rem;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem; margin-bottom: 4rem;
+  }
+  .footer-brand p {
+    font-size: 1.05rem; font-weight: 300; color: var(--text-muted);
+    line-height: 2; margin-top: 1rem; max-width: 280px;
+  }
+  .footer-logo { font-family: var(--latin); font-size: 1.6rem; font-weight: 600; font-style: italic; color: var(--gold-light); }
+  .footer-logo span {
+    font-family: var(--sans); font-size: 0.7rem; display: block;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold-dim); font-style: normal; margin-top: -2px;
+  }
+  .footer-col-title {
+    font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem; font-weight: 500;
+  }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 0.85rem; }
+  .footer-links a {
+    font-size: 1.05rem; font-weight: 300; color: var(--text-muted);
+    text-decoration: none; transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold-light); }
+  .footer-bottom {
+    border-top: 1px solid var(--gold-border); padding-top: 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-copy { font-size: 0.9rem; color: var(--text-dim); }
+  .footer-phone {
+    font-family: var(--latin); font-size: 1rem; font-style: italic; color: var(--gold);
+    text-decoration: none; transition: color 0.3s;
+  }
+  .footer-phone:hover { color: var(--gold-light); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeLeft {
+    from { opacity: 0; transform: translateX(24px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  @keyframes scrollDrop {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── RESPONSIVE ── */
+  /* Jimmy 13042026 16:01 - Updated responsive breakpoints for new sections */
+  @media (max-width: 1024px) {
+    nav, nav.scrolled { padding: 1.2rem 2rem; }
+    .hero-content { grid-template-columns: 1fr; gap: 0; padding: 0 2rem; }
+    .hero-right { display: none; }
+    #services, #contact, #process, #materials, #portfolio { padding: 6rem 2rem; }
+    #gallery { padding: 6rem 0 6rem 2rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .materials-grid { grid-template-columns: repeat(3, 1fr); }
+    .portfolio-grid { grid-template-columns: repeat(3, 1fr); }
+    .portfolio-item.wide { grid-column: span 2; }
+    .gallery-scroll-item { width: 300px; height: 360px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .section-header { flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 640px) {
+    nav, nav.scrolled { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero-content { padding: 0 1.5rem; }
+    .hero-title { font-size: 3.5rem; }
+    #services, #contact, #process, #materials, #portfolio { padding: 5rem 1.5rem; }
+    #gallery { padding: 5rem 0 5rem 1.5rem; }
+    .gallery-scroll-item { width: 280px; height: 340px; }
+    .materials-grid { grid-template-columns: repeat(2, 1fr); }
+    .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+    .portfolio-item.wide { grid-column: span 2; }
+    .gallery-intro { padding-right: 1.5rem; }
+    .process-steps { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+    footer { padding: 3rem 1.5rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#">Art in Frame<span>อาร์ต อิน เฟรม</span></a>
+  <!-- Jimmy 13042026 16:01 - Added materials and portfolio nav links -->
+  <div class="nav-links">
+    <a href="#services">บริการ</a>
+    <a href="#materials">วัสดุ</a>
+    <a href="#portfolio">ผลงาน</a>
+    <a href="#gallery">แกลเลอรี่</a>
+    <a href="#process">ขั้นตอน</a>
+    <a href="#contact">ติดต่อ</a>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">สอบถาม</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <img src="images/hero-bg.jpg" alt="แกลเลอรี่ภายใน"/>
+  </div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-eyebrow"><span></span>ก่อตั้งปี 2537 &nbsp;·&nbsp; ช่างฝีมือชั้นนำของไทย</div>
+      <h1 class="hero-title">Art <em>in</em><br>Frame</h1>
+      <div class="hero-title-th">อาร์ต อิน เฟรม</div>
+      <p class="hero-sub">กรอบรูปสั่งทำสำหรับงานศิลป์และความทรงจำอันล้ำค่าของคุณ เราเปลี่ยนทุกชิ้นงานให้กลายเป็นผลงานชั้นเลิศด้วยฝีมือที่พิถีพิถัน</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">สอบถามฟรี</button>
+        <button class="btn-outline" onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'})">ชมผลงาน</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-frame-outer"></div>
+      <div class="hero-frame-inner">
+        <div class="hero-frame-corner tl"></div>
+        <div class="hero-frame-corner tr"></div>
+        <div class="hero-frame-corner bl"></div>
+        <div class="hero-frame-corner br"></div>
+        <img src="images/hero-frame.jpg" alt="ตัวอย่างกรอบรูป"/>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>เลื่อนดู</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span class="marquee-item">กรอบรูปสั่งทำ</span><span class="marquee-item marquee-dot">·</span>
+    <span class="marquee-item">บูรณะงานศิลป์</span><span class="marquee-item marquee-dot">·</span>
+    <span class="marquee-item">การอนุรักษ์ระดับพิพิธภัณฑ์</span><span class="marquee-item marquee-dot">·</span>
+    <span class="marquee-item">กล่องเงาพิเศษ</span><span class="marquee-item marquee-dot">·</span>
+    <span class="marquee-item">ออกแบบผนังแกลเลอรี่</span><span class="marquee-item marquee-dot">·</span>
+    <span class="marquee-item">ฟินิชทองคำเปลว</span><span class="marquee-item marquee-dot">·</span>
+    <span class="marquee-item">กรอบรูปสั่งทำ</span><span class="marquee-item marquee-dot">·</span>
+    <span class="marquee-item">บูรณะงานศิลป์</span><span class="marquee-item marquee-dot">·</span>
+    <span class="marquee-item">การอนุรักษ์ระดับพิพิธภัณฑ์</span><span class="marquee-item marquee-dot">·</span>
+    <span class="marquee-item">กล่องเงาพิเศษ</span><span class="marquee-item marquee-dot">·</span>
+    <span class="marquee-item">ออกแบบผนังแกลเลอรี่</span><span class="marquee-item marquee-dot">·</span>
+    <span class="marquee-item">ฟินิชทองคำเปลว</span><span class="marquee-item marquee-dot">·</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-eyebrow">บริการของเรา</div>
+      <h2 class="section-title">ความเชี่ยวชาญ<br><em>ชั้นเลิศ</em></h2>
+      <p class="section-sub" style="margin-top:1rem">ตั้งแต่การอนุรักษ์ระดับพิพิธภัณฑ์ไปจนถึงการจัดแสดงสมัยใหม่ บริการกรอบรูปของเราถูกออกแบบมาสำหรับจิตวิญญาณเฉพาะตัวของคอลเล็กชันคุณ</p>
+    </div>
+    <div class="section-tagline">สร้างสรรค์ความเป็นเลิศมากกว่า 30 ปี</div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal reveal-delay-1">
+      <span class="service-num">01</span>
+      <span class="material-symbols-outlined service-icon">architecture</span>
+      <h3 class="service-title">กรอบรูปสั่งทำพิเศษ</h3>
+      <span class="service-title-en">Bespoke Framing</span>
+      <p class="service-desc">คัดสรรไม้คุณภาพสูง สีย้อมพิเศษ และการติดตั้งแบบอนุรักษ์ ออกแบบเฉพาะสำหรับงานศิลป์อันเป็นเอกลักษณ์ของคุณ ทุกมุมตัดด้วยมือ ทุกฟินิชใส่ใจทุกรายละเอียด</p>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <span class="service-num">02</span>
+      <span class="material-symbols-outlined service-icon">auto_fix_high</span>
+      <h3 class="service-title">บูรณะงานศิลป์</h3>
+      <span class="service-title-en">Art Restoration</span>
+      <p class="service-desc">ซ่อมแซมและทำความสะอาดผ้าใบและกรอบมรดกอย่างมืออาชีพ เพื่อคืนความงดงามดั้งเดิม เราฟื้นชีวิตให้กับชิ้นงานอันล้ำค่าที่สุดของคุณ</p>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <span class="service-num">03</span>
+      <span class="material-symbols-outlined service-icon">design_services</span>
+      <h3 class="service-title">โซลูชันพิเศษครบวงจร</h3>
+      <span class="service-title-en">Custom Solutions</span>
+      <p class="service-desc">กล่องเงาพิเศษ การติดตั้งขนาดใหญ่ และการจัดผนังแกลเลอรี่หลายชิ้น ตอบโจทย์พื้นที่และวิสัยทัศน์ด้านสุนทรียะของคุณ</p>
+    </div>
+  </div>
+</section>
+
+<!-- WOOD FRAMES / MATERIALS -->
+<!-- Jimmy 13042026 16:01 - New wood frame materials showcase section -->
+<section id="materials">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-eyebrow">วัสดุคุณภาพ</div>
+      <h2 class="section-title">คอลเล็กชัน<br><em>กรอบไม้</em></h2>
+      <p class="section-sub" style="margin-top:1rem">คัดสรรไม้คุณภาพสูงจากทั่วโลก แต่ละชิ้นผ่านกระบวนการตกแต่งอย่างพิถีพิถัน เพื่อเฟรมที่เหมาะสมกับงานศิลป์ของคุณ</p>
+    </div>
+    <div class="section-tagline">ไม้คุณภาพกว่า 100 แบบ</div>
+  </div>
+  <div class="materials-grid">
+    <div class="material-tile reveal reveal-delay-1" onclick="openLightbox('wood',0)">
+      <img src="images/wood-frames/wood-frame-material-01.jpg" alt="กรอบไม้โอ๊คธรรมชาติ" loading="lazy"/>
+      <div class="material-overlay">
+        <div class="material-tag">ซีรีส์คลาสสิค</div>
+        <div class="material-name">ไม้โอ๊คธรรมชาติ</div>
+      </div>
+    </div>
+    <div class="material-tile reveal reveal-delay-2" onclick="openLightbox('wood',1)">
+      <img src="images/wood-frames/wood-frame-material-02.jpg" alt="กรอบไม้วอลนัทเข้ม" loading="lazy"/>
+      <div class="material-overlay">
+        <div class="material-tag">ซีรีส์โมเดิร์น</div>
+        <div class="material-name">ไม้วอลนัทเข้ม</div>
+      </div>
+    </div>
+    <div class="material-tile reveal reveal-delay-3" onclick="openLightbox('wood',2)">
+      <img src="images/wood-frames/wood-frame-material-03.jpg" alt="กรอบไม้เมเปิ้ลอ่อน" loading="lazy"/>
+      <div class="material-overlay">
+        <div class="material-tag">ซีรีส์มินิมอล</div>
+        <div class="material-name">ไม้เมเปิ้ลอ่อน</div>
+      </div>
+    </div>
+    <div class="material-tile reveal reveal-delay-1" onclick="openLightbox('wood',3)">
+      <img src="images/wood-frames/wood-frame-material-04.jpg" alt="กรอบไม้มะฮอกกานี" loading="lazy"/>
+      <div class="material-overlay">
+        <div class="material-tag">ซีรีส์พรีเมียม</div>
+        <div class="material-name">ไม้มะฮอกกานี</div>
+      </div>
+    </div>
+    <div class="material-tile reveal reveal-delay-2" onclick="openLightbox('wood',4)">
+      <img src="images/wood-frames/wood-frame-material-05.jpg" alt="กรอบไม้ทองคำเปลว" loading="lazy"/>
+      <div class="material-overlay">
+        <div class="material-tag">ซีรีส์ลักซ์ชัวรี</div>
+        <div class="material-name">ฟินิชทองคำเปลว</div>
+      </div>
+    </div>
+    <div class="material-tile reveal reveal-delay-3" onclick="openLightbox('wood',5)">
+      <img src="images/wood-frames/wood-frame-material-06.jpg" alt="กรอบไม้สักทอง" loading="lazy"/>
+      <div class="material-overlay">
+        <div class="material-tag">ซีรีส์มรดก</div>
+        <div class="material-name">ไม้สักทอง</div>
+      </div>
+    </div>
+    <div class="material-tile reveal reveal-delay-1" onclick="openLightbox('wood',6)">
+      <img src="images/wood-frames/wood-frame-material-07.jpg" alt="กรอบไม้แอนทีค" loading="lazy"/>
+      <div class="material-overlay">
+        <div class="material-tag">ซีรีส์วินเทจ</div>
+        <div class="material-name">ฟินิชแอนทีค</div>
+      </div>
+    </div>
+    <div class="material-tile reveal reveal-delay-2" onclick="openLightbox('wood',7)">
+      <img src="images/wood-frames/wood-frame-material-08.jpg" alt="กรอบไม้ซีดาร์" loading="lazy"/>
+      <div class="material-overlay">
+        <div class="material-tag">ซีรีส์ธรรมชาติ</div>
+        <div class="material-name">ไม้ซีดาร์</div>
+      </div>
+    </div>
+    <div class="material-tile reveal reveal-delay-3" onclick="openLightbox('wood',8)">
+      <img src="images/wood-frames/wood-frame-material-09.jpg" alt="กรอบไม้เอโบนี" loading="lazy"/>
+      <div class="material-overlay">
+        <div class="material-tag">ซีรีส์เอ็กซ์คลูซีฟ</div>
+        <div class="material-name">ไม้เอโบนี</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<!-- Jimmy 13042026 16:01 - New portfolio section showcasing framing examples -->
+<section id="portfolio">
+  <div class="gallery-intro reveal">
+    <div class="section-eyebrow">ผลงานของเรา</div>
+    <h2 class="section-title">ตัวอย่าง<em>ผลงานจริง</em></h2>
+    <p class="section-sub" style="margin:1.5rem auto 0;text-align:center">ผลงานกรอบรูปสั่งทำจากลูกค้าจริง ทุกชิ้นออกแบบและประกอบด้วยมือโดยช่างฝีมือผู้เชี่ยวชาญ</p>
+    <div class="gallery-rule"></div>
+  </div>
+  <div class="portfolio-grid" id="portfolio-grid">
+    <div class="portfolio-item wide reveal" onclick="openLightbox('portfolio',0)">
+      <img src="images/portfolio/custom-framing-example-01.jpg" alt="ผลงานกรอบรูปสั่งทำ - ตัวอย่างที่ 1" loading="lazy"/>
+      <div class="portfolio-overlay"><div class="portfolio-label">กรอบรูปสั่งทำพิเศษ</div></div>
+    </div>
+    <div class="portfolio-item reveal reveal-delay-1" onclick="openLightbox('portfolio',1)">
+      <img src="images/portfolio/custom-framing-example-02.jpg" alt="ผลงานกรอบรูปสั่งทำ - ตัวอย่างที่ 2" loading="lazy"/>
+      <div class="portfolio-overlay"><div class="portfolio-label">เฟรมคลาสสิค</div></div>
+    </div>
+    <div class="portfolio-item reveal reveal-delay-2" onclick="openLightbox('portfolio',2)">
+      <img src="images/portfolio/custom-framing-example-03.jpg" alt="ผลงานกรอบรูปสั่งทำ - ตัวอย่างที่ 3" loading="lazy"/>
+      <div class="portfolio-overlay"><div class="portfolio-label">กรอบไม้สลักลาย</div></div>
+    </div>
+    <div class="portfolio-item reveal reveal-delay-1" onclick="openLightbox('portfolio',3)">
+      <img src="images/portfolio/custom-framing-example-04.jpg" alt="ผลงานกรอบรูปสั่งทำ - ตัวอย่างที่ 4" loading="lazy"/>
+      <div class="portfolio-overlay"><div class="portfolio-label">กรอบรูปวาด</div></div>
+    </div>
+    <div class="portfolio-item reveal reveal-delay-2" onclick="openLightbox('portfolio',4)">
+      <img src="images/portfolio/custom-framing-example-05.jpg" alt="ผลงานกรอบรูปสั่งทำ - ตัวอย่างที่ 5" loading="lazy"/>
+      <div class="portfolio-overlay"><div class="portfolio-label">เฟรมโมเดิร์น</div></div>
+    </div>
+    <div class="portfolio-item wide reveal reveal-delay-3" onclick="openLightbox('portfolio',5)">
+      <img src="images/portfolio/custom-framing-example-06.jpg" alt="ผลงานกรอบรูปสั่งทำ - ตัวอย่างที่ 6" loading="lazy"/>
+      <div class="portfolio-overlay"><div class="portfolio-label">กรอบรูปขนาดใหญ่</div></div>
+    </div>
+    <div class="portfolio-item reveal reveal-delay-1" onclick="openLightbox('portfolio',6)">
+      <img src="images/portfolio/custom-framing-example-07.jpg" alt="ผลงานกรอบรูปสั่งทำ - ตัวอย่างที่ 7" loading="lazy"/>
+      <div class="portfolio-overlay"><div class="portfolio-label">กล่องเงาพิเศษ</div></div>
+    </div>
+    <div class="portfolio-item reveal reveal-delay-2" onclick="openLightbox('portfolio',7)">
+      <img src="images/portfolio/custom-framing-example-08.jpg" alt="ผลงานกรอบรูปสั่งทำ - ตัวอย่างที่ 8" loading="lazy"/>
+      <div class="portfolio-overlay"><div class="portfolio-label">เฟรมทองคำเปลว</div></div>
+    </div>
+    <!-- Hidden items - shown on "load more" -->
+    <div class="portfolio-item portfolio-hidden" onclick="openLightbox('portfolio',8)">
+      <img src="images/portfolio/custom-framing-example-09.jpg" alt="ผลงานกรอบรูปสั่งทำ - ตัวอย่างที่ 9" loading="lazy"/>
+      <div class="portfolio-overlay"><div class="portfolio-label">บูรณะงานศิลป์</div></div>
+    </div>
+    <div class="portfolio-item wide portfolio-hidden" onclick="openLightbox('portfolio',9)">
+      <img src="images/portfolio/custom-framing-example-10.jpg" alt="ผลงานกรอบรูปสั่งทำ - ตัวอย่างที่ 10" loading="lazy"/>
+      <div class="portfolio-overlay"><div class="portfolio-label">กรอบรูปคอลเล็กชัน</div></div>
+    </div>
+    <div class="portfolio-item portfolio-hidden" onclick="openLightbox('portfolio',10)">
+      <img src="images/portfolio/custom-framing-example-11.jpg" alt="ผลงานกรอบรูปสั่งทำ - ตัวอย่างที่ 11" loading="lazy"/>
+      <div class="portfolio-overlay"><div class="portfolio-label">เฟรมมินิมอล</div></div>
+    </div>
+    <div class="portfolio-item portfolio-hidden" onclick="openLightbox('portfolio',11)">
+      <img src="images/portfolio/custom-framing-example-12.jpg" alt="ผลงานกรอบรูปสั่งทำ - ตัวอย่างที่ 12" loading="lazy"/>
+      <div class="portfolio-overlay"><div class="portfolio-label">กรอบไม้โอ๊ค</div></div>
+    </div>
+    <div class="portfolio-item portfolio-hidden" onclick="openLightbox('portfolio',12)">
+      <img src="images/portfolio/custom-framing-example-13.jpg" alt="ผลงานกรอบรูปสั่งทำ - ตัวอย่างที่ 13" loading="lazy"/>
+      <div class="portfolio-overlay"><div class="portfolio-label">เฟรมวินเทจ</div></div>
+    </div>
+    <div class="portfolio-item wide portfolio-hidden" onclick="openLightbox('portfolio',13)">
+      <img src="images/portfolio/custom-framing-example-14.jpg" alt="ผลงานกรอบรูปสั่งทำ - ตัวอย่างที่ 14" loading="lazy"/>
+      <div class="portfolio-overlay"><div class="portfolio-label">ผลงานบูรณะ</div></div>
+    </div>
+    <div class="portfolio-item portfolio-hidden" onclick="openLightbox('portfolio',14)">
+      <img src="images/portfolio/custom-framing-example-15.jpg" alt="ผลงานกรอบรูปสั่งทำ - ตัวอย่างที่ 15" loading="lazy"/>
+      <div class="portfolio-overlay"><div class="portfolio-label">กรอบรูปแคนวาส</div></div>
+    </div>
+    <div class="portfolio-item portfolio-hidden" onclick="openLightbox('portfolio',15)">
+      <img src="images/portfolio/custom-framing-example-16.jpg" alt="ผลงานกรอบรูปสั่งทำ - ตัวอย่างที่ 16" loading="lazy"/>
+      <div class="portfolio-overlay"><div class="portfolio-label">เฟรมพรีเมียม</div></div>
+    </div>
+    <div class="portfolio-item portfolio-hidden" onclick="openLightbox('portfolio',16)">
+      <img src="images/portfolio/custom-framing-example-17.jpg" alt="ผลงานกรอบรูปสั่งทำ - ตัวอย่างที่ 17" loading="lazy"/>
+      <div class="portfolio-overlay"><div class="portfolio-label">กรอบรูปเงา</div></div>
+    </div>
+    <div class="portfolio-item wide portfolio-hidden" onclick="openLightbox('portfolio',17)">
+      <img src="images/portfolio/custom-framing-example-18.jpg" alt="ผลงานกรอบรูปสั่งทำ - ตัวอย่างที่ 18" loading="lazy"/>
+      <div class="portfolio-overlay"><div class="portfolio-label">งานศิลป์ร่วมสมัย</div></div>
+    </div>
+    <div class="portfolio-item portfolio-hidden" onclick="openLightbox('portfolio',18)">
+      <img src="images/portfolio/custom-framing-example-19.jpg" alt="ผลงานกรอบรูปสั่งทำ - ตัวอย่างที่ 19" loading="lazy"/>
+      <div class="portfolio-overlay"><div class="portfolio-label">กรอบรูปสั่งทำ</div></div>
+    </div>
+  </div>
+  <div class="portfolio-actions">
+    <button class="btn-load-more" id="btn-load-more" onclick="loadMorePortfolio()">ดูผลงานเพิ่มเติม</button>
+  </div>
+</section>
+
+<!-- GALLERY (horizontal scroll) -->
+<!-- Jimmy 13042026 16:01 - New gallery section with horizontal scroll showcase -->
+<section id="gallery">
+  <div class="gallery-intro reveal">
+    <div class="section-eyebrow">แกลเลอรี่</div>
+    <h2 class="section-title">แรงบันดาลใจ<em>จากผลงานจริง</em></h2>
+    <div class="gallery-rule"></div>
+  </div>
+  <div class="gallery-scroll">
+    <div class="gallery-scroll-item" onclick="openLightbox('gallery',0)">
+      <img src="images/gallery/art-in-frame-gallery-01.jpg" alt="แกลเลอรี่กรอบรูป - ผลงานที่ 1" loading="lazy"/>
+      <div class="gallery-scroll-overlay"><div class="gallery-scroll-tag">แกลเลอรี่</div><div class="gallery-scroll-label">ผลงานกรอบรูป</div></div>
+    </div>
+    <div class="gallery-scroll-item" onclick="openLightbox('gallery',1)">
+      <img src="images/gallery/art-in-frame-gallery-02.jpg" alt="แกลเลอรี่กรอบรูป - ผลงานที่ 2" loading="lazy"/>
+      <div class="gallery-scroll-overlay"><div class="gallery-scroll-tag">แกลเลอรี่</div><div class="gallery-scroll-label">กรอบรูปสั่งทำ</div></div>
+    </div>
+    <div class="gallery-scroll-item" onclick="openLightbox('gallery',2)">
+      <img src="images/gallery/art-in-frame-gallery-03.jpg" alt="แกลเลอรี่กรอบรูป - ผลงานที่ 3" loading="lazy"/>
+      <div class="gallery-scroll-overlay"><div class="gallery-scroll-tag">แกลเลอรี่</div><div class="gallery-scroll-label">เฟรมคลาสสิค</div></div>
+    </div>
+    <div class="gallery-scroll-item" onclick="openLightbox('gallery',3)">
+      <img src="images/gallery/art-in-frame-gallery-04.jpg" alt="แกลเลอรี่กรอบรูป - ผลงานที่ 4" loading="lazy"/>
+      <div class="gallery-scroll-overlay"><div class="gallery-scroll-tag">แกลเลอรี่</div><div class="gallery-scroll-label">งานบูรณะ</div></div>
+    </div>
+    <div class="gallery-scroll-item" onclick="openLightbox('gallery',4)">
+      <img src="images/gallery/art-in-frame-gallery-05.jpg" alt="แกลเลอรี่กรอบรูป - ผลงานที่ 5" loading="lazy"/>
+      <div class="gallery-scroll-overlay"><div class="gallery-scroll-tag">แกลเลอรี่</div><div class="gallery-scroll-label">กรอบไม้พรีเมียม</div></div>
+    </div>
+    <div class="gallery-scroll-item" onclick="openLightbox('gallery',5)">
+      <img src="images/gallery/art-in-frame-gallery-06.jpg" alt="แกลเลอรี่กรอบรูป - ผลงานที่ 6" loading="lazy"/>
+      <div class="gallery-scroll-overlay"><div class="gallery-scroll-tag">แกลเลอรี่</div><div class="gallery-scroll-label">กล่องเงาพิเศษ</div></div>
+    </div>
+    <div class="gallery-scroll-item" onclick="openLightbox('gallery',6)">
+      <img src="images/gallery/art-in-frame-gallery-07.jpg" alt="แกลเลอรี่กรอบรูป - ผลงานที่ 7" loading="lazy"/>
+      <div class="gallery-scroll-overlay"><div class="gallery-scroll-tag">แกลเลอรี่</div><div class="gallery-scroll-label">เฟรมทองคำเปลว</div></div>
+    </div>
+    <div class="gallery-scroll-item" onclick="openLightbox('gallery',7)">
+      <img src="images/gallery/art-in-frame-gallery-08.jpg" alt="แกลเลอรี่กรอบรูป - ผลงานที่ 8" loading="lazy"/>
+      <div class="gallery-scroll-overlay"><div class="gallery-scroll-tag">แกลเลอรี่</div><div class="gallery-scroll-label">กรอบรูปวาด</div></div>
+    </div>
+    <div class="gallery-scroll-item" onclick="openLightbox('gallery',8)">
+      <img src="images/gallery/art-in-frame-gallery-09.jpg" alt="แกลเลอรี่กรอบรูป - ผลงานที่ 9" loading="lazy"/>
+      <div class="gallery-scroll-overlay"><div class="gallery-scroll-tag">แกลเลอรี่</div><div class="gallery-scroll-label">เฟรมมินิมอล</div></div>
+    </div>
+    <div class="gallery-scroll-item" onclick="openLightbox('gallery',9)">
+      <img src="images/gallery/art-in-frame-gallery-10.jpg" alt="แกลเลอรี่กรอบรูป - ผลงานที่ 10" loading="lazy"/>
+      <div class="gallery-scroll-overlay"><div class="gallery-scroll-tag">แกลเลอรี่</div><div class="gallery-scroll-label">งานศิลป์ร่วมสมัย</div></div>
+    </div>
+    <div class="gallery-scroll-item" onclick="openLightbox('gallery',10)">
+      <img src="images/gallery/art-in-frame-gallery-11.jpg" alt="แกลเลอรี่กรอบรูป - ผลงานที่ 11" loading="lazy"/>
+      <div class="gallery-scroll-overlay"><div class="gallery-scroll-tag">แกลเลอรี่</div><div class="gallery-scroll-label">กรอบรูปขนาดใหญ่</div></div>
+    </div>
+    <div class="gallery-scroll-item" onclick="openLightbox('gallery',11)">
+      <img src="images/gallery/art-in-frame-gallery-12.jpg" alt="แกลเลอรี่กรอบรูป - ผลงานที่ 12" loading="lazy"/>
+      <div class="gallery-scroll-overlay"><div class="gallery-scroll-tag">แกลเลอรี่</div><div class="gallery-scroll-label">เฟรมวินเทจ</div></div>
+    </div>
+    <div class="gallery-scroll-item" onclick="openLightbox('gallery',12)">
+      <img src="images/gallery/art-in-frame-gallery-13.jpg" alt="แกลเลอรี่กรอบรูป - ผลงานที่ 13" loading="lazy"/>
+      <div class="gallery-scroll-overlay"><div class="gallery-scroll-tag">แกลเลอรี่</div><div class="gallery-scroll-label">กรอบรูปแคนวาส</div></div>
+    </div>
+    <div class="gallery-scroll-item" onclick="openLightbox('gallery',13)">
+      <img src="images/gallery/art-in-frame-gallery-14.jpg" alt="แกลเลอรี่กรอบรูป - ผลงานที่ 14" loading="lazy"/>
+      <div class="gallery-scroll-overlay"><div class="gallery-scroll-tag">แกลเลอรี่</div><div class="gallery-scroll-label">ผลงานบูรณะ</div></div>
+    </div>
+    <div class="gallery-scroll-item" onclick="openLightbox('gallery',14)">
+      <img src="images/gallery/art-in-frame-gallery-15.jpg" alt="แกลเลอรี่กรอบรูป - ผลงานที่ 15" loading="lazy"/>
+      <div class="gallery-scroll-overlay"><div class="gallery-scroll-tag">แกลเลอรี่</div><div class="gallery-scroll-label">เฟรมโมเดิร์น</div></div>
+    </div>
+    <div class="gallery-scroll-item" onclick="openLightbox('gallery',15)">
+      <img src="images/gallery/art-in-frame-gallery-16.jpg" alt="แกลเลอรี่กรอบรูป - ผลงานที่ 16" loading="lazy"/>
+      <div class="gallery-scroll-overlay"><div class="gallery-scroll-tag">แกลเลอรี่</div><div class="gallery-scroll-label">กรอบรูปเงา</div></div>
+    </div>
+    <div class="gallery-scroll-item" onclick="openLightbox('gallery',16)">
+      <img src="images/gallery/art-in-frame-gallery-17.jpg" alt="แกลเลอรี่กรอบรูป - ผลงานที่ 17" loading="lazy"/>
+      <div class="gallery-scroll-overlay"><div class="gallery-scroll-tag">แกลเลอรี่</div><div class="gallery-scroll-label">กรอบไม้สลักลาย</div></div>
+    </div>
+    <div class="gallery-scroll-item" onclick="openLightbox('gallery',17)">
+      <img src="images/gallery/art-in-frame-gallery-18.jpg" alt="แกลเลอรี่กรอบรูป - ผลงานที่ 18" loading="lazy"/>
+      <div class="gallery-scroll-overlay"><div class="gallery-scroll-tag">แกลเลอรี่</div><div class="gallery-scroll-label">กรอบรูปคอลเล็กชัน</div></div>
+    </div>
+    <div class="gallery-scroll-item" onclick="openLightbox('gallery',18)">
+      <img src="images/gallery/art-in-frame-gallery-19.jpg" alt="แกลเลอรี่กรอบรูป - ผลงานที่ 19" loading="lazy"/>
+      <div class="gallery-scroll-overlay"><div class="gallery-scroll-tag">แกลเลอรี่</div><div class="gallery-scroll-label">กรอบรูปสั่งทำ</div></div>
+    </div>
+  </div>
+  <div class="gallery-nav-wrap">
+    <button class="gallery-nav-btn" onclick="scrollGallery(-1)">‹</button>
+    <div class="gallery-nav-line"></div>
+    <span class="gallery-nav-label">เลื่อนชมผลงาน</span>
+    <div class="gallery-nav-line"></div>
+    <button class="gallery-nav-btn" onclick="scrollGallery(1)">›</button>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="reveal">
+    <div class="section-eyebrow">วิธีการทำงาน</div>
+    <h2 class="section-title">ขั้นตอน<em>การสร้างสรรค์</em></h2>
+  </div>
+  <div class="process-steps">
+    <div class="process-step reveal reveal-delay-1">
+      <div class="step-num">01</div>
+      <div class="step-title">ให้คำปรึกษา</div>
+      <span class="step-title-en">Consultation</span>
+      <p class="step-desc">เริ่มต้นด้วยการพูดคุยเชิงลึกเกี่ยวกับงานศิลป์ พื้นที่ และวิสัยทัศน์ของคุณ ทุกโปรเจกต์เริ่มจากการรับฟัง</p>
+    </div>
+    <div class="process-step reveal reveal-delay-2">
+      <div class="step-num">02</div>
+      <div class="step-title">คัดเลือกวัสดุ</div>
+      <span class="step-title-en">Selection</span>
+      <p class="step-desc">เลือกสรรจากตัวอย่างบัว กระจก และกระดาษแมตต์หลายร้อยชนิด เราช่วยนำทางสู่ตัวเลือกที่ลงตัวที่สุด</p>
+    </div>
+    <div class="process-step reveal reveal-delay-3">
+      <div class="step-num">03</div>
+      <div class="step-title">งานฝีมือ</div>
+      <span class="step-title-en">Craftsmanship</span>
+      <p class="step-desc">ช่างกรอบรูปชำนาญการของเราประกอบทุกชิ้นด้วยมือโดยใช้วัสดุอนุรักษ์ คุณภาพไม่เคยถูกประนีประนอม</p>
+    </div>
+    <div class="process-step reveal reveal-delay-4">
+      <div class="step-num">04</div>
+      <div class="step-title">จัดส่งและติดตั้ง</div>
+      <span class="step-title-en">Delivery</span>
+      <p class="step-desc">บริการจัดส่งและติดตั้งแบบ White-Glove เราดูแลให้ผลงานของคุณแขวนสวยงามสมบูรณ์แบบในพื้นที่ใหม่</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <div class="section-eyebrow">ติดต่อเรา</div>
+      <h2 class="section-title">เริ่มต้น<em>โปรเจกต์ของคุณ</em></h2>
+      <p class="section-sub" style="margin-top:1.5rem;margin-bottom:4rem">เยี่ยมชมสตูดิโอของเราหรือสอบถามส่วนตัวสำหรับงานศิลป์อันล้ำค่าของคุณ เราอยากรับฟังวิสัยทัศน์ของคุณ</p>
+      <div class="contact-detail">
+        <div class="contact-icon"><span class="material-symbols-outlined">call</span></div>
+        <div>
+          <div class="contact-label">โทรตรง</div>
+          <div class="contact-value">0929 866 999</div>
+          <div class="contact-value" style="font-size:1.1rem;margin-top:0.3rem">0961 676 999</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon"><span class="material-symbols-outlined">location_on</span></div>
+        <div>
+          <div class="contact-label">สตูดิโอ</div>
+          <div class="contact-value" style="font-size:1.1rem">Bangkok, Thailand</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon"><span class="material-symbols-outlined">schedule</span></div>
+        <div>
+          <div class="contact-label">เวลาทำการ</div>
+          <div class="contact-value" style="font-size:1.1rem">จันทร์ – เสาร์ &nbsp; 9:00 – 18:00</div>
+        </div>
+      </div>
+      <!-- Jimmy 13042026 16:50 - Added Facebook and LINE contact details -->
+      <div class="contact-detail">
+        <div class="contact-icon"><span class="material-symbols-outlined">thumb_up</span></div>
+        <div>
+          <div class="contact-label">Facebook</div>
+          <a class="contact-value" href="https://www.facebook.com/Artinframecustom" target="_blank" rel="noopener" style="font-size:1.1rem;text-decoration:none;color:var(--text);transition:color 0.3s">Art in Frame Custom</a>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon"><span class="material-symbols-outlined">chat</span></div>
+        <div>
+          <div class="contact-label">LINE</div>
+          <a class="contact-value" href="https://line.me/R/ti/p/@artinframe" target="_blank" rel="noopener" style="font-size:1.1rem;text-decoration:none;color:var(--text);transition:color 0.3s">@artinframe</a>
+        </div>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <div class="contact-form-wrap">
+        <form onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label class="form-label">ชื่อ-นามสกุล</label>
+            <input class="form-input" type="text" placeholder="สมชาย ใจดี"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">อีเมล</label>
+            <input class="form-input" type="email" placeholder="somchai@email.com"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">บริการที่สนใจ</label>
+            <select class="form-input" style="cursor:pointer">
+              <option value="" style="background:#111">เลือกบริการ…</option>
+              <option style="background:#111">กรอบรูปสั่งทำพิเศษ</option>
+              <option style="background:#111">บูรณะงานศิลป์</option>
+              <option style="background:#111">กล่องเงาพิเศษ</option>
+              <option style="background:#111">ออกแบบผนังแกลเลอรี่</option>
+              <option style="background:#111">อื่นๆ</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">รายละเอียดโปรเจกต์</label>
+            <textarea class="form-textarea" placeholder="เล่าให้เราฟังเกี่ยวกับชิ้นงานที่คุณต้องการใส่กรอบ…"></textarea>
+          </div>
+          <button class="form-submit" type="submit">ส่งคำขอ</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">Art in Frame<span>อาร์ต อิน เฟรม</span></div>
+      <p>สตูดิโอกรอบรูปชั้นนำของกรุงเทพฯ เราได้ยกระดับงานศิลป์และความทรงจำมามากกว่าสามทศวรรษ</p>
+    </div>
+    <div>
+      <div class="footer-col-title">บริการ</div>
+      <ul class="footer-links">
+        <li><a href="#services">กรอบรูปสั่งทำ</a></li>
+        <li><a href="#services">บูรณะงานศิลป์</a></li>
+        <li><a href="#services">โซลูชันพิเศษ</a></li>
+        <li><a href="#services">กล่องเงา</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">สตูดิโอ</div>
+      <ul class="footer-links">
+        <li><a href="#materials">วัสดุกรอบไม้</a></li>
+        <li><a href="#portfolio">ผลงาน</a></li>
+        <li><a href="#gallery">แกลเลอรี่</a></li>
+        <li><a href="#process">ขั้นตอนการทำงาน</a></li>
+        <li><a href="#contact">สอบถาม</a></li>
+        <li><a href="#contact">ติดต่อเรา</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">ช่องทางอื่นๆ</div>
+      <ul class="footer-links">
+        <li><a href="https://www.facebook.com/Artinframecustom" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://line.me/R/ti/p/@artinframe" target="_blank" rel="noopener">LINE @artinframe</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2567 อาร์ต อิน เฟรม สงวนลิขสิทธิ์ทุกประการ</div>
+    <a class="footer-phone" href="tel:0929866999">0929 866 999</a> &nbsp;|&nbsp; <a class="footer-phone" href="tel:0961676999">0961 676 999</a>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<!-- Jimmy 13042026 16:01 - Lightbox for full-size image viewing -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <button class="lightbox-nav lightbox-prev" onclick="navLightbox(-1)">‹</button>
+  <img id="lightbox-img" src="" alt=""/>
+  <button class="lightbox-nav lightbox-next" onclick="navLightbox(1)">›</button>
+  <div class="lightbox-counter" id="lightbox-counter"></div>
+</div>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  (function animCursor() {
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animCursor);
+  })();
+
+  // Nav scroll behaviour
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    const orig = btn.textContent;
+    btn.textContent = 'ส่งคำขอเรียบร้อยแล้ว ✓';
+    btn.style.background = '#4a7c59';
+    setTimeout(() => {
+      btn.textContent = orig;
+      btn.style.background = '';
+      e.target.reset();
+    }, 3000);
+  }
+
+  // Jimmy 13042026 16:01 - Portfolio load more functionality
+  function loadMorePortfolio() {
+    const hidden = document.querySelectorAll('.portfolio-hidden');
+    hidden.forEach((el, i) => {
+      el.classList.remove('portfolio-hidden');
+      el.classList.add('reveal');
+      setTimeout(() => el.classList.add('visible'), i * 60);
+    });
+    document.getElementById('btn-load-more').style.display = 'none';
+  }
+
+  // Jimmy 13042026 16:01 - Lightbox for image viewing with SEO-friendly filenames
+  const pad = n => String(n).padStart(2, '0');
+  const lightboxSets = {
+    wood: Array.from({length: 9}, (_, i) => 'images/wood-frames/wood-frame-material-' + pad(i+1) + '.jpg'),
+    portfolio: Array.from({length: 19}, (_, i) => 'images/portfolio/custom-framing-example-' + pad(i+1) + '.jpg'),
+    gallery: Array.from({length: 19}, (_, i) => 'images/gallery/art-in-frame-gallery-' + pad(i+1) + '.jpg')
+  };
+  let currentSet = [];
+  let currentIdx = 0;
+
+  function openLightbox(set, idx) {
+    currentSet = lightboxSets[set];
+    currentIdx = idx;
+    updateLightbox();
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  function navLightbox(dir) {
+    currentIdx = (currentIdx + dir + currentSet.length) % currentSet.length;
+    updateLightbox();
+  }
+  function updateLightbox() {
+    document.getElementById('lightbox-img').src = currentSet[currentIdx];
+    document.getElementById('lightbox-counter').textContent = (currentIdx + 1) + ' / ' + currentSet.length;
+  }
+  // Close lightbox on background click or Escape
+  document.getElementById('lightbox').addEventListener('click', function(e) {
+    if (e.target === this) closeLightbox();
+  });
+  document.addEventListener('keydown', function(e) {
+    if (!document.getElementById('lightbox').classList.contains('active')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') navLightbox(-1);
+    if (e.key === 'ArrowRight') navLightbox(1);
+  });
+
+  // Jimmy 13042026 16:40 - Gallery arrow navigation
+  function scrollGallery(dir) {
+    const el = document.querySelector('.gallery-scroll');
+    el.scrollBy({ left: dir * 380, behavior: 'smooth' });
+  }
+
+  // Jimmy 13042026 16:40 - Gallery drag-to-scroll for desktop
+  (function() {
+    const el = document.querySelector('.gallery-scroll');
+    let isDown = false, startX, scrollLeft;
+    el.addEventListener('mousedown', function(e) {
+      isDown = true; el.classList.add('dragging');
+      startX = e.pageX - el.offsetLeft;
+      scrollLeft = el.scrollLeft;
+    });
+    el.addEventListener('mouseleave', function() { isDown = false; el.classList.remove('dragging'); });
+    el.addEventListener('mouseup', function() { isDown = false; el.classList.remove('dragging'); });
+    el.addEventListener('mousemove', function(e) {
+      if (!isDown) return;
+      e.preventDefault();
+      var x = e.pageX - el.offsetLeft;
+      el.scrollLeft = scrollLeft - (x - startX);
+    });
+  })();
+</script>
+</body>
+</html>
